@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <main class="calc-app">
+    <header class="topbar">
+      <div class="left-controls">
+        <button id="modeToggle" class="chip" aria-pressed="false" title="Toggle Basic / Scientific">Scientific</button>
+        <button id="degRadToggle" class="chip" aria-pressed="false" title="Degrees/Radians">DEG</button>
+      </div>
+      <div class="right-controls">
+        <label class="switch">
+          <input id="darkMode" type="checkbox" />
+          <span class="slider" aria-hidden="true"></span>
+        </label>
+      </div>
+    </header>
+
+    <section class="display-area" aria-live="polite">
+      <div id="history" class="history" aria-hidden="false"></div>
+      <div id="display" class="display" role="textbox" aria-label="calculator display" aria-readonly="true">0</div>
+    </section>
+
+    <section class="button-area" role="application" aria-label="Calculator buttons">
+      <!-- memory & clear row -->
+      <div class="btn-row">
+        <button class="btn func" data-action="MC" title="Memory Clear">MC</button>
+        <button class="btn func" data-action="MR" title="Memory Recall">MR</button>
+        <button class="btn func" data-action="M+" title="Memory Add">M+</button>
+        <button class="btn func" data-action="M-" title="Memory Subtract">M-</button>
+        <button class="btn del" data-action="del" title="Delete last">DEL</button>
+      </div>
+
+      <!-- scientific row (hidden in basic) -->
+      <div id="scientific" class="scientific-grid">
+        <button class="btn sci" data-value="(">(</button>
+        <button class="btn sci" data-value=")">)</button>
+        <button class="btn sci" data-action="factorial" title="factorial">x!</button>
+        <button class="btn sci" data-action="pow" title="power">x^y</button>
+
+        <button class="btn sci" data-action="sin">sin</button>
+        <button class="btn sci" data-action="cos">cos</button>
+        <button class="btn sci" data-action="tan">tan</button>
+        <button class="btn sci" data-action="sqrt">√</button>
+
+        <button class="btn sci" data-action="asin">asin</button>
+        <button class="btn sci" data-action="acos">acos</button>
+        <button class="btn sci" data-action="atan">atan</button>
+        <button class="btn sci" data-action="sqr">x²</button>
+
+        <button class="btn sci" data-action="ln">ln</button>
+        <button class="btn sci" data-action="log">log</button>
+        <button class="btn sci" data-action="exp">eˣ</button>
+        <button class="btn sci" data-action="inv">1/x</button>
+      </div>
+
+      <!-- numeric & operators -->
+      <div class="grid">
+        <button class="btn" data-value="7">7</button>
+        <button class="btn" data-value="8">8</button>
+        <button class="btn" data-value="9">9</button>
+        <button class="btn op" data-value="/" title="divide">÷</button>
+
+        <button class="btn" data-value="4">4</button>
+        <button class="btn" data-value="5">5</button>
+        <button class="btn" data-value="6">6</button>
+        <button class="btn op" data-value="*" title="multiply">×</button>
+
+        <button class="btn" data-value="1">1</button>
+        <button class="btn" data-value="2">2</button>
+        <button class="btn" data-value="3">3</button>
+        <button class="btn op" data-value="-" title="subtract">−</button>
+
+        <button class="btn" data-value="0">0</button>
+        <button class="btn" data-value=".">.</button>
+        <button class="btn" data-action="percent">%</button>
+        <button class="btn eq" data-action="equals" title="equals">=</button>
+<button class="btn clear" data-action="clear" title="clear">C</button>
+        <button class="btn" data-action="ans" title="last answer">Ans</button>
+        <button class="btn op" data-value="^" title="power operator">^</button>
+        <button class="btn op" data-value="+" title="add">+</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Tap buttons — display is read-only (no mobile keyboard).</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
